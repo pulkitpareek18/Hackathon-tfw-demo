@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hydroponics Savings Calculator | Farmspherica Innovations</title>
+  <meta name="description" content="Calculate your potential water and space savings by transitioning from traditional farming to Farmspherica smart hydroponic systems. Save up to 95% water and 80% space.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Page Header -->
+  <header>
+    <a href="#" class="brand-logo" id="brand-logo-link">
+      <!-- Leaf & Globe SVG Icon representing Farmspherica -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C8.38,19.9 10.12,19.34 11.5,18.17C13,16.89 13.84,15 13.87,13C16.5,13 18.82,11.14 19.5,8.5C20.18,5.86 18.96,3.03 16.5,1.7C16.83,4 16.17,6.34 14.5,8C13.67,8.83 12.55,9.33 11.37,9.44C11.16,7.5 11.83,5.55 13.17,4C10.5,4 8.18,5.86 7.5,8.5C7.2,9.66 7.37,10.87 7.9,11.9C6.83,12.7 5.25,13 3.9,12.5C4.7,15.2 6.83,17.14 9.5,17.5C9.05,16.17 9.22,14.7 10,13.5C10.75,12.33 12.06,11.66 13.5,11.5C13.29,9.5 14,7.55 15.34,6C12.67,6 10.35,7.86 9.67,10.5C9.37,11.66 9.54,12.87 10.07,13.9C12.7,13.9 15,12 15.67,9.34L17,8Z" />
+      </svg>
+      <span>Farmspherica</span>
+    </a>
+    <h1>Hydroponics Savings Calculator</h1>
+    <p>Discover the resource savings you can unlock by switching from traditional soil cultivation to clean, controlled hydroponics.</p>
+  </header>
+
+  <!-- Main Calculator Card -->
+  <main class="calculator-container" id="calculator-main">
+    
+    <!-- Left Side: Interactive Controls -->
+    <section class="input-side" aria-label="Calculator Inputs">
+      <div class="input-header">
+        <h2>Configure Your Farm</h2>
+        <p>Adjust the inputs below to match your current farming or home-growing metrics.</p>
+      </div>
+
+      <!-- Unit Configuration Toggle -->
+      <div class="unit-selector" role="tablist" aria-label="Measurement Units">
+        <button class="unit-tab active" id="unit-metric" role="tab" aria-selected="true">Metric (L, m²)</button>
+        <button class="unit-tab" id="unit-imperial" role="tab" aria-selected="false">Imperial (Gal, sq ft)</button>
+      </div>
+
+      <!-- Water Usage Slider -->
+      <div class="slider-group">
+        <div class="slider-label-container">
+          <label for="water-slider" class="slider-label">Current Water Usage</label>
+          <span class="slider-value-display" id="water-display">2,000 L/day</span>
+        </div>
+        <input 
+          type="range" 
+          id="water-slider" 
+          class="range-slider" 
+          min="100" 
+          max="10000" 
+          value="2000" 
+          step="100"
+          aria-valuemin="100" 
+          aria-valuemax="10000" 
+          aria-valuenow="2000"
+        >
+      </div>
+
+      <!-- Farm Size Slider -->
+      <div class="slider-group">
+        <div class="slider-label-container">
+          <label for="size-slider" class="slider-label">Current Farm / Growing Area</label>
+          <span class="slider-value-display" id="size-display">500 m²</span>
+        </div>
+        <input 
+          type="range" 
+          id="size-slider" 
+          class="range-slider" 
+          min="10" 
+          max="2000" 
+          value="500" 
+          step="10"
+          aria-valuemin="10" 
+          aria-valuemax="2000" 
+          aria-valuenow="500"
+        >
+      </div>
+    </section>
+
+    <!-- Right Side: Dynamic Outputs -->
+    <section class="result-side" aria-label="Savings Results">
+      <div class="result-header">
+        <h2>Your Resource Savings</h2>
+        <p>Based on 95% water reduction and 80% space footprints saving with Farmspherica smart systems.</p>
+      </div>
+
+      <!-- Display Cards for Calculated Metrics -->
+      <div class="results-grid">
+        
+        <!-- Water Savings Card -->
+        <div class="result-card" id="water-result-card">
+          <div class="result-card-label">Estimated Water Saved</div>
+          <div class="result-card-value" id="water-saved-value">1,900 L</div>
+          <div class="result-card-subtext" id="water-saved-subtext">Saved daily • Equivalent to 12.7 bathtubs</div>
+        </div>
+
+        <!-- Space Savings Card -->
+        <div class="result-card" id="space-result-card">
+          <div class="result-card-label">Estimated Space Saved</div>
+          <div class="result-card-value" id="space-saved-value">400 m²</div>
+          <div class="result-card-subtext" id="space-saved-subtext">You only need 100 m² to grow the same yield!</div>
+        </div>
+
+      </div>
+
+      <!-- Call to Action -->
+      <div class="cta-container">
+        <button class="btn-primary" id="btn-blueprint" aria-haspopup="dialog">
+          Get My Blueprint
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lead Capture Overlay Modal -->
+  <div class="modal-overlay" id="blueprint-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      
+      <!-- Close Button -->
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Lead Capture Form State -->
+      <div class="modal-content" id="modal-form-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Your Hydroponics Blueprint</h3>
+          <p>We'll generate a personalized engineering blueprint based on your inputs.</p>
+        </div>
+        
+        <form class="modal-form" id="lead-form">
+          <div class="form-group">
+            <label for="user-name">Full Name</label>
+            <input type="text" id="user-name" class="form-input" placeholder="e.g. John Doe" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="user-email">Email Address</label>
+            <input type="email" id="user-email" class="form-input" placeholder="name@domain.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="grower-type">I am a...</label>
+            <select id="grower-type" class="form-input" required style="background-color: var(--white);">
+              <option value="" disabled selected>Select option</option>
+              <option value="traditional">Traditional Farmer</option>
+              <option value="home">Home / Hobby Grower</option>
+              <option value="urban">Commercial Urban Grower</option>
+              <option value="edu">Educator / School Lab</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn-submit">Generate Blueprint</button>
+        </form>
+      </div>
+
+      <!-- Success State Details -->
+      <div class="success-card" id="modal-success-content">
+        <div class="success-icon-container">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+          </svg>
+        </div>
+        <h3>Blueprint Generated!</h3>
+        <p id="success-message">Here is your customized Farmspherica system blueprint matching your growing needs.</p>
+        
+        <!-- Interactive Summary -->
+        <div class="success-summary">
+          <h4 style="margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem;">Farming Configuration Summary</h4>
+          <div class="success-summary-item">
+            <span>Water Saved (95%):</span>
+            <span id="summary-water">1,900 L / day</span>
+          </div>
+          <div class="success-summary-item">
+            <span>Space Saved (80%):</span>
+            <span id="summary-space">400 m²</span>
+          </div>
+          <div class="success-summary-item" style="margin-bottom: 0.75rem;">
+            <span>Required Space (20%):</span>
+            <span id="summary-needed-space">100 m²</span>
+          </div>
+
+          <h4 style="margin-top: 1rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem;">Recommended System Specs</h4>
+          <div class="success-summary-item">
+            <span>System Design:</span>
+            <span id="summary-system-design">Commercial NFT System</span>
+          </div>
+          <div class="success-summary-item">
+            <span>Reservoir Capacity:</span>
+            <span id="summary-reservoir">300 L</span>
+          </div>
+          <div class="success-summary-item">
+            <span>Estimated Cycle Duration:</span>
+            <span>4-6 weeks (crop dependent)</span>
+          </div>
+        </div>
+
+        <button class="btn-submit" id="success-close-btn" style="width: 100%;">Return to Calculator</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 <a href="https://farmspherica.com" target="_blank" rel="noopener">Farmspherica Innovations</a>. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
